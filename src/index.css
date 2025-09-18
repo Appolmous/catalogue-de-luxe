@@ -2,41 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Private Art Catalogue Design System - Luxury minimalist palette */
+/* Private Art Catalogue Design System - Refined minimalist palette */
 
 @layer base {
   :root {
-    /* Core palette - Pure whites and deep charcoals */
+    /* Core palette - Pure whites and sophisticated charcoals */
     --background: 0 0% 99%;
-    --foreground: 0 0% 8%;
+    --foreground: 0 0% 12%;
 
     /* Card system - Clean and minimal */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
+    --card-foreground: 0 0% 12%;
 
     /* Interactive elements */
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
+    --popover-foreground: 0 0% 12%;
 
-    /* Primary - Deep charcoal for sophistication */
-    --primary: 0 0% 8%;
+    /* Primary - Rich charcoal for elegance */
+    --primary: 0 0% 12%;
     --primary-foreground: 0 0% 98%;
 
-    /* Secondary - Subtle warm gray */
-    --secondary: 30 5% 95%;
-    --secondary-foreground: 0 0% 8%;
+    /* Secondary - Refined stone gray */
+    --secondary: 210 8% 94%;
+    --secondary-foreground: 0 0% 12%;
 
-    /* Muted tones - Elegant grays */
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    /* Muted tones - Sophisticated grays */
+    --muted: 210 6% 96%;
+    --muted-foreground: 215 15% 55%;
 
-    /* Accent - Champagne gold for luxury touches */
-    --accent: 45 65% 75%;
-    --accent-foreground: 0 0% 8%;
+    /* Accent - Refined platinum for subtle luxury */
+    --accent: 210 12% 82%;
+    --accent-foreground: 0 0% 12%;
 
     /* Gallery specific colors */
-    --gallery-border: 0 0% 90%;
-    --gallery-hover: 45 65% 75%;
+    --gallery-border: 210 8% 88%;
+    --gallery-hover: 210 12% 78%;
     --artwork-shadow: 0 0% 0%;
 
     /* Status colors */
@@ -88,11 +88,11 @@
     --muted: 0 0% 8%;
     --muted-foreground: 0 0% 65%;
 
-    --accent: 45 65% 65%;
-    --accent-foreground: 0 0% 8%;
+    --accent: 210 12% 72%;
+    --accent-foreground: 0 0% 12%;
 
-    --gallery-border: 0 0% 15%;
-    --gallery-hover: 45 65% 65%;
+    --gallery-border: 210 8% 18%;
+    --gallery-hover: 210 12% 68%;
     --artwork-shadow: 0 0% 0%;
 
     --destructive: 0 75% 55%;
@@ -100,7 +100,7 @@
 
     --border: 0 0% 15%;
     --input: 0 0% 10%;
-    --ring: 45 65% 65%;
+    --ring: 210 12% 72%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -150,11 +150,11 @@
     perspective: 1000px;
   }
 
-  /* Gold accent gradient */
-  .gold-gradient {
+  /* Refined accent gradient */
+  .refined-gradient {
     background: linear-gradient(135deg, 
       hsl(var(--accent)), 
-      hsl(45 75% 85%)
+      hsl(210 18% 88%)
     );
   }
 

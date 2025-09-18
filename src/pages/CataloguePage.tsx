@@ -11,22 +11,12 @@ const CataloguePage = () => {
   const [sortBy, setSortBy] = useState('title');
   const [filterBy, setFilterBy] = useState('all');
   const [viewMode, setViewMode] = useState('grid3');
-  const [favorites, setFavorites] = useState<string[]>([]);
-
-  const handleToggleFavorite = (id: string) => {
-    setFavorites(prev =>
-      prev.includes(id)
-        ? prev.filter(fav => fav !== id)
-        : [...prev, id]
-    );
-  };
 
   const filteredArtworks = artworks.filter(artwork => {
     const matchesSearch = artwork.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          artwork.artist.toLowerCase().includes(searchTerm.toLowerCase());
     
     if (filterBy === 'all') return matchesSearch;
-    if (filterBy === 'favorites') return matchesSearch && favorites.includes(artwork.id);
     
     return matchesSearch && artwork.artist.toLowerCase().includes(filterBy.toLowerCase());
   });
@@ -91,7 +81,6 @@ const CataloguePage = () => {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Works</SelectItem>
-                  <SelectItem value="favorites">Favorites</SelectItem>
                   <SelectItem value="gormley">Gormley</SelectItem>
                   <SelectItem value="kiefer">Kiefer</SelectItem>
                   <SelectItem value="fontana">Fontana</SelectItem>
@@ -144,8 +133,6 @@ const CataloguePage = () => {
                 dimensions={artwork.dimensions}
                 image={artwork.image}
                 price={artwork.price}
-                isFavorite={favorites.includes(artwork.id)}
-                onToggleFavorite={handleToggleFavorite}
               />
             ))}
           </div>

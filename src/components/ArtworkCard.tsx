@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Heart, Eye, Download } from 'lucide-react';
+import { Eye, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -12,8 +12,6 @@ interface ArtworkCardProps {
   dimensions: string;
   image: string;
   price?: string;
-  isFavorite?: boolean;
-  onToggleFavorite?: (id: string) => void;
 }
 
 const ArtworkCard = ({
@@ -25,8 +23,6 @@ const ArtworkCard = ({
   dimensions,
   image,
   price,
-  isFavorite = false,
-  onToggleFavorite,
 }: ArtworkCardProps) => {
   return (
     <Card className="group overflow-hidden border-gallery-border hover:border-accent/50 artwork-hover bg-card/50 backdrop-blur-sm">
@@ -54,14 +50,6 @@ const ArtworkCard = ({
               <Link to={`/artwork/${id}`}>
                 <Eye size={16} />
               </Link>
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
-              className="bg-background/90 text-foreground hover:bg-background"
-              onClick={() => onToggleFavorite?.(id)}
-            >
-              <Heart size={16} className={isFavorite ? 'fill-accent text-accent' : ''} />
             </Button>
             <Button
               size="sm"

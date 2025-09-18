@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { ArrowLeft, Heart, Download, Share2, Maximize2, Mail } from 'lucide-react';
+import { ArrowLeft, Download, Share2, Maximize2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -11,7 +11,7 @@ const ArtworkDetailPage = () => {
   const { id } = useParams();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isFavorite, setIsFavorite] = useState(false);
+  
 
   if (!id) return <Navigate to="/catalogue" />;
 
@@ -103,15 +103,6 @@ const ArtworkDetailPage = () => {
 
             {/* Actions */}
             <div className="flex space-x-3">
-              <Button
-                variant={isFavorite ? "default" : "outline"}
-                onClick={() => setIsFavorite(!isFavorite)}
-                className={isFavorite ? "bg-accent hover:bg-accent/90" : ""}
-              >
-                <Heart size={18} className={`mr-2 ${isFavorite ? 'fill-current' : ''}`} />
-                {isFavorite ? 'Favorited' : 'Add to Favorites'}
-              </Button>
-              
               <Button variant="outline">
                 <Download size={18} className="mr-2" />
                 Download
