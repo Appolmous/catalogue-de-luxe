@@ -1,90 +1,63 @@
-import { Link } from 'react-router-dom';
-import { Eye, Download } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Artwork } from '@/data/artworks';
 
-interface ArtworkCardProps {
-  id: string;
-  title: string;
-  artist: string;
-  year: number;
-  medium: string;
-  dimensions: string;
-  image: string;
-  price?: string;
+interface ArtworkCardProps extends Artwork {
+  onClick: () => void;
 }
 
-const ArtworkCard = ({
-  id,
-  title,
-  artist,
-  year,
-  medium,
-  dimensions,
-  image,
-  price,
-}: ArtworkCardProps) => {
+const ArtworkCard = ({ artist, title, images, backgroundStyle, onClick }: ArtworkCardProps) => {
   return (
-    <Card className="group overflow-hidden border-gallery-border hover:border-accent/50 artwork-hover bg-card/50 backdrop-blur-sm">
-      <div className="relative overflow-hidden">
-        {/* Main artwork image */}
-        <Link to={`/artwork/${id}`}>
-          <div className="aspect-[4/5] overflow-hidden bg-muted">
-            <img
-              src={image}
+    <div className="pac-artwork-card fade-in" onClick={onClick}>
+      <div 
+        className="w-full h-96 flex items-center justify-center relative overflow-hidden"
+        style={{ 
+          background: backgroundStyle || '#fafafa',
+          flexDirection: images.length === 2 ? 'row' : 'column',
+          gap: images.length === 2 ? '8px' : '0'
+        }}
+      >
+        {images.length === 2 ? (
+          <>
+            <img 
+              src={images[0]} 
               alt={`${title} by ${artist}`}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-1/2 h-full object-cover"
             />
-          </div>
-        </Link>
-
-        {/* Hover overlay with actions */}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-          <div className="flex space-x-2">
-            <Button
-              size="sm"
-              variant="secondary"
-              className="bg-background/90 text-foreground hover:bg-background"
-              asChild
-            >
-              <Link to={`/artwork/${id}`}>
-                <Eye size={16} />
-              </Link>
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
-              className="bg-background/90 text-foreground hover:bg-background"
-            >
-              <Download size={16} />
-            </Button>
-          </div>
-        </div>
-
-        {/* Price badge */}
-        {price && (
-          <div className="absolute top-4 right-4 bg-background/95 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
-            {price}
-          </div>
+            <img 
+              src={images[1]} 
+              alt={`${title} by ${artist} - view 2`}
+              className="w-1/2 h-full object-cover"
+            />
+          </>
+        ) : images.length === 1 ? (
+          <img 
+            src={images[0]} 
+            alt={`${title} by ${artist}`}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          // Abstract backgrounds for artworks without images
+          backgroundStyle === 'linear-gradient(90deg, #2a2a2a 55%, #f0f0f0 55%)' ? (
+            <div 
+              className="w-24 h-24 bg-gray-100 absolute right-20"
+              style={{ backgroundColor: '#f0f0f0' }}
+            />
+          ) : backgroundStyle === 'linear-gradient(180deg, #f0f0f0 70%, #2a2a2a 70%)' ? (
+            <div 
+              className="w-20 h-20 absolute top-14"
+              style={{ backgroundColor: '#2a2a2a' }}
+            />
+          ) : null
         )}
       </div>
-
-      <CardContent className="p-6">
-        <Link to={`/artwork/${id}`} className="block">
-          <h3 className="serif-heading text-lg font-medium mb-2 group-hover:text-accent transition-colors">
-            {title}
-          </h3>
-          <p className="text-muted-foreground mb-1 font-medium">{artist}</p>
-          <p className="text-sm text-muted-foreground mb-2">{year}</p>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {medium}
-          </p>
-          <p className="text-xs text-muted-foreground mt-1">
-            {dimensions}
-          </p>
-        </Link>
-      </CardContent>
-    </Card>
+      
+      <div className="p-10 text-left">
+        <h3 className="pac-artwork-title">{artist}</h3>
+        <p className="pac-artwork-subtitle">{title}</p>
+        <button className="pac-express-btn">
+          Express Interest
+        </button>
+      </div>
+    </div>
   );
 };
 

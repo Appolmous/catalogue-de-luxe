@@ -1,100 +1,102 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Heart, Search } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
 
-  const navLinks = [
-    { path: '/', label: 'Catalogue' },
-    { path: '/artists', label: 'Artists' },
-    { path: '/collections', label: 'Collections' },
-    { path: '/about', label: 'About' },
-    { path: '/contact', label: 'Contact' },
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const headerHeight = 90;
+      const targetPosition = element.offsetTop - headerHeight;
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    }
+    setIsOpen(false);
+  };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b border-gallery-border">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="serif-heading text-xl font-medium tracking-wide">
-            Private Art Catalogue
-          </Link>
+    <header className="fixed top-0 w-full bg-background/95 backdrop-blur-sm z-50 border-b border-border">
+      <nav className="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+        <button 
+          onClick={() => scrollToSection('home')}
+          className="pac-logo"
+        >
+          PAC
+        </button>
+        
+        {/* Desktop Navigation */}
+        <ul className="hidden md:flex gap-12">
+          <li>
+            <button 
+              onClick={() => scrollToSection('catalog')}
+              className="pac-nav-link"
+            >
+              Catalogus
+            </button>
+          </li>
+          <li>
+            <button 
+              onClick={() => scrollToSection('about')}
+              className="pac-nav-link"
+            >
+              Waarom PAC
+            </button>
+          </li>
+          <li>
+            <button 
+              onClick={() => scrollToSection('contact')}
+              className="pac-nav-link"
+            >
+              Contact
+            </button>
+          </li>
+        </ul>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`text-sm tracking-wide transition-colors catalogue-transition ${
-                  isActive(link.path)
-                    ? 'text-accent border-b border-accent pb-1'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Actions */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-              <Search size={18} />
-            </Button>
-            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-              <Heart size={18} />
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className="md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </Button>
-        </div>
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden text-foreground"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden absolute top-16 left-0 w-full bg-background border-b border-gallery-border">
-            <div className="px-6 py-4 space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`block text-sm tracking-wide catalogue-transition ${
-                    isActive(link.path) ? 'text-accent' : 'text-muted-foreground'
-                  }`}
-                  onClick={() => setIsOpen(false)}
+          <div className="absolute top-full left-0 w-full bg-background border-b border-border md:hidden">
+            <ul className="px-8 py-4 space-y-4">
+              <li>
+                <button 
+                  onClick={() => scrollToSection('catalog')}
+                  className="pac-nav-link block w-full text-left"
                 >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="flex items-center space-x-4 pt-4 border-t border-gallery-border">
-                <Button variant="ghost" size="sm" className="text-muted-foreground">
-                  <Search size={18} />
-                  <span className="ml-2">Search</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="text-muted-foreground">
-                  <Heart size={18} />
-                  <span className="ml-2">Favorites</span>
-                </Button>
-              </div>
-            </div>
+                  Catalogus
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('about')}
+                  className="pac-nav-link block w-full text-left"
+                >
+                  Waarom PAC
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('contact')}
+                  className="pac-nav-link block w-full text-left"
+                >
+                  Contact
+                </button>
+              </li>
+            </ul>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

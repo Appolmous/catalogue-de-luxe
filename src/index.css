@@ -1,178 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Private Art Catalogue Design System - Refined minimalist palette */
+/* PAC Design System - Minimalist serif elegance */
 
 @layer base {
   :root {
-    /* Core palette - Pure whites and sophisticated charcoals */
+    /* Core palette - Pure minimalism */
     --background: 0 0% 99%;
-    --foreground: 0 0% 12%;
+    --foreground: 0 0% 10%;
 
-    /* Card system - Clean and minimal */
+    /* Card system */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 12%;
+    --card-foreground: 0 0% 10%;
 
     /* Interactive elements */
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 12%;
+    --popover-foreground: 0 0% 10%;
 
-    /* Primary - Rich charcoal for elegance */
-    --primary: 0 0% 12%;
+    /* Primary - Deep charcoal */
+    --primary: 0 0% 10%;
     --primary-foreground: 0 0% 98%;
 
-    /* Secondary - Refined stone gray */
-    --secondary: 210 8% 94%;
-    --secondary-foreground: 0 0% 12%;
+    /* Secondary - Light gray */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
 
-    /* Muted tones - Sophisticated grays */
-    --muted: 210 6% 96%;
-    --muted-foreground: 215 15% 55%;
+    /* Muted tones */
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
 
-    /* Accent - Refined platinum for subtle luxury */
-    --accent: 210 12% 82%;
-    --accent-foreground: 0 0% 12%;
+    /* Accent - Subtle gray */
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 10%;
 
-    /* Gallery specific colors */
-    --gallery-border: 210 8% 88%;
-    --gallery-hover: 210 12% 78%;
-    --artwork-shadow: 0 0% 0%;
+    /* Borders and inputs */
+    --border: 0 0% 85%;
+    --input: 0 0% 95%;
+    --ring: 0 0% 10%;
 
     /* Status colors */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    /* Borders and inputs - Subtle and refined */
-    --border: 0 0% 90%;
-    --input: 0 0% 95%;
-    --ring: 45 65% 75%;
-
-    /* Border radius for elegant curves */
-    --radius: 0.25rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --radius: 0rem;
   }
 
   .dark {
-    /* Dark mode - Deep charcoal with warm undertones */
     --background: 0 0% 4%;
     --foreground: 0 0% 98%;
-
     --card: 0 0% 6%;
     --card-foreground: 0 0% 98%;
-
     --popover: 0 0% 4%;
     --popover-foreground: 0 0% 98%;
-
     --primary: 0 0% 98%;
     --primary-foreground: 0 0% 8%;
-
     --secondary: 0 0% 8%;
     --secondary-foreground: 0 0% 98%;
-
     --muted: 0 0% 8%;
     --muted-foreground: 0 0% 65%;
-
-    --accent: 210 12% 72%;
-    --accent-foreground: 0 0% 12%;
-
-    --gallery-border: 210 8% 18%;
-    --gallery-hover: 210 12% 68%;
-    --artwork-shadow: 0 0% 0%;
-
-    --destructive: 0 75% 55%;
-    --destructive-foreground: 0 0% 98%;
-
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
     --border: 0 0% 15%;
     --input: 0 0% 10%;
-    --ring: 210 12% 72%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --ring: 0 0% 98%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
 
   body {
-    @apply bg-background text-foreground font-light;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  /* Luxury typography */
-  .serif-heading {
-    font-family: 'Playfair Display', Georgia, serif;
+    @apply bg-background text-foreground;
+    font-family: 'Times New Roman', serif;
     font-weight: 400;
-    letter-spacing: -0.02em;
+    line-height: 1.5;
+    overflow-x: hidden;
   }
 
-  /* Smooth transitions for catalogue feel */
-  .catalogue-transition {
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Typography */
+  .pac-logo {
+    font-family: 'Times New Roman', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-decoration: none;
+    color: hsl(var(--foreground));
   }
 
-  /* Artwork hover effects */
-  .artwork-hover {
-    transition: all 0.3s ease-in-out;
+  .pac-nav-link {
+    font-family: 'Times New Roman', serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: hsl(var(--foreground));
+    transition: opacity 0.3s ease;
+    position: relative;
   }
 
-  .artwork-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 20px 40px hsl(var(--artwork-shadow) / 0.1);
+  .pac-nav-link:hover {
+    opacity: 0.6;
   }
 
-  /* Page turn animation */
-  .page-turn {
-    transform-style: preserve-3d;
-    perspective: 1000px;
+  .pac-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: hsl(var(--foreground));
+    transition: width 0.3s ease;
   }
 
-  /* Refined accent gradient */
-  .refined-gradient {
-    background: linear-gradient(135deg, 
-      hsl(var(--accent)), 
-      hsl(210 18% 88%)
-    );
+  .pac-nav-link:hover::after {
+    width: 100%;
   }
 
-  /* Elegant scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  /* Hero styles */
+  .pac-hero {
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(240,240,240,0.8), rgba(250,250,250,0.9));
+    position: relative;
   }
 
-  ::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
+  .pac-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(0,0,0,0.02) 1px, transparent 1px),
+      radial-gradient(circle at 80% 80%, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 100px 100px, 150px 150px;
+    z-index: 1;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--accent));
-    border-radius: 4px;
+  .pac-hero-content {
+    position: relative;
+    z-index: 2;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--accent) / 0.8);
+  .pac-hero h1 {
+    font-family: 'Times New Roman', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .pac-hero-subtitle {
+    font-family: 'Times New Roman', serif;
+    font-size: 1.1rem;
+    opacity: 0.7;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+  }
+
+  .pac-cta {
+    display: inline-block;
+    padding: 18px 40px;
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid hsl(var(--foreground));
+    font-family: 'Times New Roman', serif;
+  }
+
+  .pac-cta:hover {
+    background-color: transparent;
+    color: hsl(var(--foreground));
+  }
+
+  /* Section styles */
+  .pac-section-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .pac-feature-number {
+    font-family: 'Times New Roman', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+  }
+
+  .pac-feature h3 {
+    font-family: 'Times New Roman', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+  }
+
+  /* Artwork card styles */
+  .pac-artwork-card {
+    background-color: hsl(var(--card));
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pac-artwork-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  }
+
+  .pac-artwork-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .pac-artwork-subtitle {
+    font-family: 'Times New Roman', serif;
+    color: hsl(var(--muted-foreground));
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 25px;
+  }
+
+  .pac-express-btn {
+    background-color: transparent;
+    color: hsl(var(--foreground));
+    padding: 15px 30px;
+    border: 1px solid hsl(var(--foreground));
+    cursor: pointer;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-family: 'Times New Roman', serif;
+  }
+
+  .pac-express-btn:hover {
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  /* Fade in animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .pac-logo {
+      font-size: 2.2rem;
+      letter-spacing: 4px;
+    }
+
+    .pac-hero h1 {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+    }
+
+    .pac-hero-subtitle {
+      font-size: 1rem;
+    }
+
+    .pac-section-title {
+      font-size: 2.2rem;
+    }
   }
 }
